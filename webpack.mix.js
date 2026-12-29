@@ -15,4 +15,4 @@ mix.js('resources/js/app.js', 'public/js').vue().postCss('resources/css/app.css'
     require('postcss-import'),
     require('tailwindcss'),
     require('autoprefixer'),
-]).webpackConfig(require('./webpack.config'));
+]).webpackConfig(require('./webpack.config')).version();
