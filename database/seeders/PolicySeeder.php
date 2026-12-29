@@ -16,7 +16,6 @@ class PolicySeeder extends Seeder
     {
         $pages = [
             'quy-che-hoat-dong' => ['Quy chế hoạt động', 'Operating regulations'],
-            'quyen-va-nghia-vu' => ['Quyền và nghĩa vụ các bên', 'Rights and obligations'],
             'chinh-sach-gia' => ['Chính sách giá', 'Pricing policy'],
             'chinh-sach-thanh-toan' => ['Chính sách thanh toán', 'Payment policy'],
             'chinh-sach-giao-nhan-kich-hoat' => ['Giao nhận và kích hoạt dịch vụ', 'Delivery and activation'],
