@@ -34252,6 +34252,17 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -34268,7 +34279,22 @@ __webpack_require__.r(__webpack_exports__);
       form: null
     };
   },
+  computed: {
+    editingPolicy: function editingPolicy() {
+      var _this = this;
+
+      return this.policies.find(function (policy) {
+        return policy.id === _this.editing;
+      });
+    }
+  },
   methods: {
+    publicUrl: function publicUrl(policy) {
+      return window.location.origin + "/chinh-sach/" + policy.slug;
+    },
+    previewUrl: function previewUrl(policy, lang) {
+      return "/chinh-sach/" + policy.slug + "?lang=" + lang;
+    },
     edit: function edit(policy) {
       this.editing = policy.id;
       this.form = this.$inertia.form({
@@ -34281,15 +34307,15 @@ __webpack_require__.r(__webpack_exports__);
       });
     },
     save: function save() {
-      var _this = this;
+      var _this2 = this;
 
       this.form.post(this.route("policy.update", this.editing), {
         preserveScroll: true,
         preserveState: true,
         onSuccess: function onSuccess() {
-          _this.editing = null;
+          _this2.editing = null;
 
-          _this.$toast.success("Đã lưu");
+          _this2.$toast.success("Đã lưu");
         }
       });
     }
@@ -98662,6 +98688,32 @@ var render = function () {
                     ),
                   ]),
                   _vm._v(" "),
+                  _c("td", { staticClass: "whitespace-nowrap" }, [
+                    _c(
+                      "a",
+                      {
+                        staticClass: "text-indigo-600 underline mr-3",
+                        attrs: {
+                          href: _vm.previewUrl(policy, "vn"),
+                          target: "_blank",
+                        },
+                      },
+                      [_vm._v("Tiếng Việt")]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "a",
+                      {
+                        staticClass: "text-indigo-600 underline",
+                        attrs: {
+                          href: _vm.previewUrl(policy, "en"),
+                          target: "_blank",
+                        },
+                      },
+                      [_vm._v("English")]
+                    ),
+                  ]),
+                  _vm._v(" "),
                   _c("td", { staticClass: "text-right" }, [
                     _c(
                       "button",
@@ -98697,6 +98749,42 @@ var render = function () {
           },
           [
             _vm._m(1),
+            _vm._v(" "),
+            _c("div", { staticClass: "border rounded-md p-3 mb-4 text-sm" }, [
+              _c("div", { staticClass: "font-medium text-gray-700" }, [
+                _vm._v("Link xem trước (bản đã lưu)"),
+              ]),
+              _vm._v(" "),
+              _c(
+                "a",
+                {
+                  staticClass: "text-indigo-600 underline mr-3",
+                  attrs: {
+                    href: _vm.previewUrl(_vm.editingPolicy, "vn"),
+                    target: "_blank",
+                  },
+                },
+                [_vm._v("Tiếng Việt")]
+              ),
+              _vm._v(" "),
+              _c(
+                "a",
+                {
+                  staticClass: "text-indigo-600 underline",
+                  attrs: {
+                    href: _vm.previewUrl(_vm.editingPolicy, "en"),
+                    target: "_blank",
+                  },
+                },
+                [_vm._v("English")]
+              ),
+              _vm._v(" "),
+              _c("div", { staticClass: "mt-2 text-gray-600" }, [
+                _vm._v(
+                  "Link công khai: " + _vm._s(_vm.publicUrl(_vm.editingPolicy))
+                ),
+              ]),
+            ]),
             _vm._v(" "),
             _vm._l(_vm.errors, function (error, key) {
               return _c("div", { key: key, staticClass: "text-red-500 mb-3" }, [
@@ -98915,6 +99003,8 @@ var staticRenderFns = [
       _c("th", [_vm._v("Đường dẫn")]),
       _vm._v(" "),
       _c("th", [_vm._v("Trạng thái")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Xem trước")]),
       _vm._v(" "),
       _c("th"),
     ])

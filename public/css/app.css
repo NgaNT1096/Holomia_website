@@ -528,6 +528,8 @@ video {
   border-width: 0;
 }.pointer-events-none {
   pointer-events: none;
+}.visible {
+  visibility: visible;
 }.collapse {
   visibility: collapse;
 }.static {

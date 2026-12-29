@@ -19,7 +19,12 @@ class PolicyController extends Controller
         // Bản đang ẩn: khách thấy "đang cập nhật", admin xem trước được
         $isAdmin = auth()->check() && Gate::allows(config('constants.USER_PERMISSION'));
 
-        return view('page.policy', compact('policy', 'pages', 'projects', 'isAdmin'));
+        // Link xem trước trong backend: ?lang=vn|en chỉ áp dụng cho lần tải này, không đổi ngôn ngữ đang chọn
+        if ($isAdmin && in_array(request('lang'), ['vn', 'en'], true)) {
+            app()->setLocale(request('lang'));
+        }
+
+        return view('page.policy',compact('policy', 'pages', 'projects', 'isAdmin'));
     }
 
     public function index()

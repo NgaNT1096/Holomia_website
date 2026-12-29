@@ -31,7 +31,7 @@
                         @endphp
                         <ul>
                             @foreach ($legalPolicies as $item)
-                                <li><a href="/chinh-sach/{{ $item->slug }}">{{ $item->translated('title') }}</a></li>
+                                {{-- <li><a href="/chinh-sach/{{ $item->slug }}">{{ $item->translated('title') }}</a></li> --}}
                                 @if ($loop->first)
                                     <li><a href="/term_of_use.html">{{ app()->getLocale() === 'en' ? 'Terms of use' : 'Điều khoản sử dụng' }}</a></li>
                                     <li><a href="/privacy.html">{{ app()->getLocale() === 'en' ? 'Privacy policy' : 'Chính sách bảo mật' }}</a></li>

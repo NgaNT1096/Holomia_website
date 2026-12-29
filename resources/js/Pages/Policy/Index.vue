@@ -9,6 +9,7 @@
           <th>Tiêu đề</th>
           <th>Đường dẫn</th>
           <th>Trạng thái</th>
+          <th>Xem trước</th>
           <th></th>
         </tr>
         <tr v-for="policy in policies" :key="policy.id" class="border-b">
@@ -16,6 +17,10 @@
           <td>{{ policy.title_vn }}</td>
           <td><a :href="'/chinh-sach/' + policy.slug" target="_blank">/chinh-sach/{{ policy.slug }}</a></td>
           <td>{{ policy.is_published ? 'Đang hiển thị' : 'Đang ẩn' }}</td>
+          <td class="whitespace-nowrap">
+            <a class="text-indigo-600 underline mr-3" :href="previewUrl(policy, 'vn')" target="_blank">Tiếng Việt</a>
+            <a class="text-indigo-600 underline" :href="previewUrl(policy, 'en')" target="_blank">English</a>
+          </td>
           <td class="text-right">
             <button type="button" class="py-1 px-3 rounded-md text-white bg-indigo-600" @click="edit(policy)">Sửa</button>
           </td>
@@ -27,6 +32,12 @@
       <p class="text-sm mb-4">
         Phần <mark>tô vàng</mark> là chỗ cần điền. Bôi đen, gõ nội dung thật rồi bỏ định dạng (Format &gt; Clear formatting).
       </p>
+      <div class="border rounded-md p-3 mb-4 text-sm">
+        <div class="font-medium text-gray-700">Link xem trước (bản đã lưu)</div>
+        <a class="text-indigo-600 underline mr-3" :href="previewUrl(editingPolicy, 'vn')" target="_blank">Tiếng Việt</a>
+        <a class="text-indigo-600 underline" :href="previewUrl(editingPolicy, 'en')" target="_blank">English</a>
+        <div class="mt-2 text-gray-600">Link công khai: {{ publicUrl(editingPolicy) }}</div>
+      </div>
       <div class="text-red-500 mb-3" v-for="(error, key) in errors" :key="key">{{ error }}</div>
 
       <label class="block text-sm font-medium text-gray-700">Tiêu đề tiếng Việt</label>
@@ -71,7 +82,18 @@ export default {
       form: null
     };
   },
+  computed: {
+    editingPolicy() {
+      return this.policies.find(policy => policy.id === this.editing);
+    }
+  },
   methods: {
+    publicUrl(policy) {
+      return window.location.origin + "/chinh-sach/" + policy.slug;
+    },
+    previewUrl(policy, lang) {
+      return "/chinh-sach/" + policy.slug + "?lang=" + lang;
+    },
     edit(policy) {
       this.editing = policy.id;
       this.form = this.$inertia.form({
