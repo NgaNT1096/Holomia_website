@@ -30,17 +30,16 @@
                             }
                         @endphp
                         <ul>
-                            {{-- Link các trang chính sách: đang ẩn, bỏ comment khối dưới để hiển thị
                             @foreach ($legalPolicies as $item)
                                 <li><a href="/chinh-sach/{{ $item->slug }}">{{ $item->translated('title') }}</a></li>
                             @endforeach
-                            --}}
-                            <li>
+                           
+                            {{-- <li>
                                 <a href="/privacy.html" target="_blank">{{__('privacy')}}</a>
                             </li>
                             <li>
                                 <a href="/term_of_use.html" target="_blank">{{__('term_of_use')}}</a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </div>
                 </div>

@@ -27,5 +27,7 @@
         .policy-body { background: #fff; color: #222; padding: 40px 0 60px; min-height: 300px; }
         .policy-body h3 { font-size: 20px; margin-top: 24px; }
         .policy-body table { width: 100%; margin-bottom: 16px; }
+        /* style.css đặt mọi link màu trắng, phải ghi đè trên nền trắng */
+        .policy-body a { color: #0d6efd !important; text-decoration: underline !important; }
     </style>
 @endsection

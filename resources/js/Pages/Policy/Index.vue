@@ -2,6 +2,19 @@
   <div class="mt-10 sm:mt-0 overflow-auto">
     <h1 class="mt-2">Chính sách website (mục Pháp lý)</h1>
 
+    <div v-if="!editing" class="bg-yellow-50 border border-yellow-300 rounded-md mt-6 p-4 text-sm">
+      <div class="font-medium text-gray-800">Đang dùng cho Meta (không đổi đường dẫn, không xóa file)</div>
+      <div class="mt-2">
+        Chính sách bảo mật:
+        <a class="text-indigo-600 underline" href="/privacy.html" target="_blank">{{ siteUrl }}/privacy.html</a>
+      </div>
+      <div class="mt-1">
+        Điều khoản sử dụng:
+        <a class="text-indigo-600 underline" href="/term_of_use.html" target="_blank">{{ siteUrl }}/term_of_use.html</a>
+      </div>
+      <div class="mt-2 text-gray-600">Hai file này là trang tĩnh, sửa nội dung trong bảng bên dưới không làm chúng thay đổi.</div>
+    </div>
+
     <div v-if="!editing" class="bg-white shadow rounded-md mt-6 p-4">
       <table class="w-full text-sm">
         <tr class="text-left border-b">
@@ -83,6 +96,9 @@ export default {
     };
   },
   computed: {
+    siteUrl() {
+      return window.location.origin;
+    },
     editingPolicy() {
       return this.policies.find(policy => policy.id === this.editing);
     }

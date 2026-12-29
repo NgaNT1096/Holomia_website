@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 /**
  * Nội dung mẫu cho mục "Pháp lý" (nội dung HTML nằm trong database/seeders/policies).
  * Chỉ tạo mục còn thiếu, không ghi đè nội dung đã sửa trong admin.
- * Điều khoản sử dụng và Chính sách bảo mật dùng trang có sẵn nên không nằm ở đây.
+ * Điều khoản sử dụng và Chính sách bảo mật lấy từ public/term_of_use.html, public/privacy.html (hai file đó giữ nguyên).
  */
 class PolicySeeder extends Seeder
 {
@@ -21,6 +21,8 @@ class PolicySeeder extends Seeder
             'chinh-sach-giao-nhan-kich-hoat' => ['Giao nhận và kích hoạt dịch vụ', 'Delivery and activation'],
             'chinh-sach-cham-dut-hoan-tien' => ['Đổi trả và hoàn tiền', 'Returns and refunds'],
             'giai-quyet-khieu-nai' => ['Giải quyết khiếu nại', 'Complaint handling'],
+            'chinh-sach-bao-mat' => ['Chính sách bảo mật', 'Privacy policy'],
+            'dieu-khoan-su-dung' => ['Điều khoản sử dụng', 'Terms of use'],
         ];
 
         $order = 0;
