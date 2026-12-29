@@ -22,13 +22,21 @@
                     </div>
                     <div class="company-project">
                         <h4>{{__('legal')}}</h4>
+                        @php
+                            try {
+                                $legalPolicies = \App\Models\Policy::orderBy('id_priority')->get(['slug', 'title_vn', 'title_en']);
+                            } catch (\Illuminate\Database\QueryException $e) {
+                                $legalPolicies = collect(); // chưa chạy migration
+                            }
+                        @endphp
                         <ul>
-                            <li>
-                                <div href="/privacy.html">{{__('privacy')}}</div>
-                            </li>
-                            <li>
-                                <div href="/term_of_use.html">{{__('term_of_use')}}</div>
-                            </li>
+                            @foreach ($legalPolicies as $item)
+                                <li><a href="/chinh-sach/{{ $item->slug }}">{{ $item->translated('title') }}</a></li>
+                                @if ($loop->first)
+                                    <li><a href="/term_of_use.html">{{ app()->getLocale() === 'en' ? 'Terms of use' : 'Điều khoản sử dụng' }}</a></li>
+                                    <li><a href="/privacy.html">{{ app()->getLocale() === 'en' ? 'Privacy policy' : 'Chính sách bảo mật' }}</a></li>
+                                @endif
+                            @endforeach
                         </ul>
                     </div>
                 </div>
@@ -52,7 +60,8 @@
         </div>
     </footer>
     <style>
-        .company-contact a {
+        .company-contact a,
+        .company-project a {
             text-decoration: none !important;
             color: #ffffffb3 !important;
         }

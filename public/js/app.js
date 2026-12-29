@@ -26627,6 +26627,10 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
 
 
  // import NewQuestionButton from '@/Components/NewQuestionButton'
@@ -34175,6 +34179,120 @@ __webpack_require__.r(__webpack_exports__);
     //     }, 1500)
     //   }
 
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Policy/Index.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Policy/Index.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _config_tinymceDefaults__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @/config/tinymceDefaults */ "./resources/js/config/tinymceDefaults.js");
+/* harmony import */ var _Components_Layout__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Components/Layout */ "./resources/js/Components/Layout.vue");
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  layout: _Components_Layout__WEBPACK_IMPORTED_MODULE_1__["default"],
+  props: {
+    policies: Array,
+    errors: Object
+  },
+  data: function data() {
+    return {
+      tinymceScriptSrc: _config_tinymceDefaults__WEBPACK_IMPORTED_MODULE_0__.tinymceScriptSrc,
+      editorInit: (0,_config_tinymceDefaults__WEBPACK_IMPORTED_MODULE_0__.createTinyInit)(),
+      editing: null,
+      form: null
+    };
+  },
+  methods: {
+    edit: function edit(policy) {
+      this.editing = policy.id;
+      this.form = this.$inertia.form({
+        title_vn: policy.title_vn,
+        title_en: policy.title_en,
+        content_vn: policy.content_vn,
+        content_en: policy.content_en || "",
+        id_priority: policy.id_priority,
+        is_published: policy.is_published
+      });
+    },
+    save: function save() {
+      var _this = this;
+
+      this.form.post(this.route("policy.update", this.editing), {
+        preserveScroll: true,
+        preserveState: true,
+        onSuccess: function onSuccess() {
+          _this.editing = null;
+
+          _this.$toast.success("Đã lưu");
+        }
+      });
+    }
   }
 });
 
@@ -78979,6 +79097,45 @@ component.options.__file = "resources/js/Pages/Page.vue"
 
 /***/ }),
 
+/***/ "./resources/js/Pages/Policy/Index.vue":
+/*!*********************************************!*\
+  !*** ./resources/js/Pages/Policy/Index.vue ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Index_vue_vue_type_template_id_45f7f93e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=45f7f93e& */ "./resources/js/Pages/Policy/Index.vue?vue&type=template&id=45f7f93e&");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js& */ "./resources/js/Pages/Policy/Index.vue?vue&type=script&lang=js&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+;
+var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Index_vue_vue_type_template_id_45f7f93e___WEBPACK_IMPORTED_MODULE_0__.render,
+  _Index_vue_vue_type_template_id_45f7f93e___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/js/Pages/Policy/Index.vue"
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (component.exports);
+
+/***/ }),
+
 /***/ "./resources/js/Pages/Project/BreadCrumb.vue":
 /*!***************************************************!*\
   !*** ./resources/js/Pages/Project/BreadCrumb.vue ***!
@@ -80511,6 +80668,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/Pages/Policy/Index.vue?vue&type=script&lang=js&":
+/*!**********************************************************************!*\
+  !*** ./resources/js/Pages/Policy/Index.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Index.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Policy/Index.vue?vue&type=script&lang=js&");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
 /***/ "./resources/js/Pages/Project/BreadCrumb.vue?vue&type=script&lang=js&":
 /*!****************************************************************************!*\
   !*** ./resources/js/Pages/Project/BreadCrumb.vue?vue&type=script&lang=js& ***!
@@ -81901,6 +82074,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Page_vue_vue_type_template_id_8ace0b90___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Page_vue_vue_type_template_id_8ace0b90___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Page.vue?vue&type=template&id=8ace0b90& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Page.vue?vue&type=template&id=8ace0b90&");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Policy/Index.vue?vue&type=template&id=45f7f93e&":
+/*!****************************************************************************!*\
+  !*** ./resources/js/Pages/Policy/Index.vue?vue&type=template&id=45f7f93e& ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_45f7f93e___WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_45f7f93e___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_45f7f93e___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Index.vue?vue&type=template&id=45f7f93e& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Policy/Index.vue?vue&type=template&id=45f7f93e&");
 
 
 /***/ }),
@@ -85884,6 +86074,30 @@ var render = function () {
                       ),
                     ]),
                   ]),
+                  _vm._v(" "),
+                  _vm.hasAnyPermission(["users_manage"])
+                    ? _c(
+                        "Link",
+                        {
+                          staticClass:
+                            " px-4 py-2.5 flex flex-wrap text-blueGray-300 hover:text-blueGray-400 text-sm  mb-1 no-underline font-semibold",
+                          class: [
+                            _vm.$page.component === "Policy/Index"
+                              ? "opacity-75 text-blue-300 bg-coolGray-900 "
+                              : "",
+                          ],
+                          attrs: { href: _vm.route("policy.index") },
+                        },
+                        [
+                          _c("icon", {
+                            staticClass: "mr-1 text-blueGray-300 text-base",
+                            attrs: { name: "page" },
+                          }),
+                          _vm._v("\n            Pháp lý\n        "),
+                        ],
+                        1
+                      )
+                    : _vm._e(),
                   _vm._v(" "),
                   _vm.hasAnyPermission(["users_manage"])
                     ? _c(
@@ -98386,6 +98600,338 @@ var render = function () {
   )
 }
 var staticRenderFns = []
+render._withStripped = true
+
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Policy/Index.vue?vue&type=template&id=45f7f93e&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/Pages/Policy/Index.vue?vue&type=template&id=45f7f93e& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function () {
+  var _vm = this
+  var _h = _vm.$createElement
+  var _c = _vm._self._c || _h
+  return _c("div", { staticClass: "mt-10 sm:mt-0 overflow-auto" }, [
+    _c("h1", { staticClass: "mt-2" }, [
+      _vm._v("Chính sách website (mục Pháp lý)"),
+    ]),
+    _vm._v(" "),
+    !_vm.editing
+      ? _c("div", { staticClass: "bg-white shadow rounded-md mt-6 p-4" }, [
+          _c(
+            "table",
+            { staticClass: "w-full text-sm" },
+            [
+              _vm._m(0),
+              _vm._v(" "),
+              _vm._l(_vm.policies, function (policy) {
+                return _c("tr", { key: policy.id, staticClass: "border-b" }, [
+                  _c("td", { staticClass: "py-2" }, [
+                    _vm._v(_vm._s(policy.id_priority)),
+                  ]),
+                  _vm._v(" "),
+                  _c("td", [_vm._v(_vm._s(policy.title_vn))]),
+                  _vm._v(" "),
+                  _c("td", [
+                    _c(
+                      "a",
+                      {
+                        attrs: {
+                          href: "/chinh-sach/" + policy.slug,
+                          target: "_blank",
+                        },
+                      },
+                      [_vm._v("/chinh-sach/" + _vm._s(policy.slug))]
+                    ),
+                  ]),
+                  _vm._v(" "),
+                  _c("td", [
+                    _vm._v(
+                      _vm._s(policy.is_published ? "Đang hiển thị" : "Đang ẩn")
+                    ),
+                  ]),
+                  _vm._v(" "),
+                  _c("td", { staticClass: "text-right" }, [
+                    _c(
+                      "button",
+                      {
+                        staticClass:
+                          "py-1 px-3 rounded-md text-white bg-indigo-600",
+                        attrs: { type: "button" },
+                        on: {
+                          click: function ($event) {
+                            return _vm.edit(policy)
+                          },
+                        },
+                      },
+                      [_vm._v("Sửa")]
+                    ),
+                  ]),
+                ])
+              }),
+            ],
+            2
+          ),
+        ])
+      : _c(
+          "form",
+          {
+            staticClass: "bg-white shadow rounded-md mt-6 p-6",
+            on: {
+              submit: function ($event) {
+                $event.preventDefault()
+                return _vm.save.apply(null, arguments)
+              },
+            },
+          },
+          [
+            _vm._m(1),
+            _vm._v(" "),
+            _vm._l(_vm.errors, function (error, key) {
+              return _c("div", { key: key, staticClass: "text-red-500 mb-3" }, [
+                _vm._v(_vm._s(error)),
+              ])
+            }),
+            _vm._v(" "),
+            _c(
+              "label",
+              { staticClass: "block text-sm font-medium text-gray-700" },
+              [_vm._v("Tiêu đề tiếng Việt")]
+            ),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.form.title_vn,
+                  expression: "form.title_vn",
+                },
+              ],
+              staticClass: "w-full mb-3 border-gray-300 rounded-md",
+              attrs: { type: "text" },
+              domProps: { value: _vm.form.title_vn },
+              on: {
+                input: function ($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.$set(_vm.form, "title_vn", $event.target.value)
+                },
+              },
+            }),
+            _vm._v(" "),
+            _c(
+              "label",
+              { staticClass: "block text-sm font-medium text-gray-700" },
+              [_vm._v("Nội dung tiếng Việt")]
+            ),
+            _vm._v(" "),
+            _c("tinymce-editor", {
+              attrs: {
+                init: _vm.editorInit,
+                "tinymce-script-src": _vm.tinymceScriptSrc,
+              },
+              model: {
+                value: _vm.form.content_vn,
+                callback: function ($$v) {
+                  _vm.$set(_vm.form, "content_vn", $$v)
+                },
+                expression: "form.content_vn",
+              },
+            }),
+            _vm._v(" "),
+            _c(
+              "label",
+              { staticClass: "block text-sm font-medium text-gray-700 mt-4" },
+              [_vm._v("Tiêu đề tiếng Anh")]
+            ),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.form.title_en,
+                  expression: "form.title_en",
+                },
+              ],
+              staticClass: "w-full mb-3 border-gray-300 rounded-md",
+              attrs: { type: "text" },
+              domProps: { value: _vm.form.title_en },
+              on: {
+                input: function ($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.$set(_vm.form, "title_en", $event.target.value)
+                },
+              },
+            }),
+            _vm._v(" "),
+            _c(
+              "label",
+              { staticClass: "block text-sm font-medium text-gray-700" },
+              [_vm._v("Nội dung tiếng Anh (bỏ trống thì hiển thị tiếng Việt)")]
+            ),
+            _vm._v(" "),
+            _c("tinymce-editor", {
+              attrs: {
+                init: _vm.editorInit,
+                "tinymce-script-src": _vm.tinymceScriptSrc,
+              },
+              model: {
+                value: _vm.form.content_en,
+                callback: function ($$v) {
+                  _vm.$set(_vm.form, "content_en", $$v)
+                },
+                expression: "form.content_en",
+              },
+            }),
+            _vm._v(" "),
+            _c(
+              "label",
+              { staticClass: "block text-sm font-medium text-gray-700 mt-4" },
+              [_vm._v("Thứ tự")]
+            ),
+            _vm._v(" "),
+            _c("input", {
+              directives: [
+                {
+                  name: "model",
+                  rawName: "v-model",
+                  value: _vm.form.id_priority,
+                  expression: "form.id_priority",
+                },
+              ],
+              staticClass: "mb-3 border-gray-300 rounded-md",
+              attrs: { type: "number", min: "0" },
+              domProps: { value: _vm.form.id_priority },
+              on: {
+                input: function ($event) {
+                  if ($event.target.composing) {
+                    return
+                  }
+                  _vm.$set(_vm.form, "id_priority", $event.target.value)
+                },
+              },
+            }),
+            _vm._v(" "),
+            _c("label", { staticClass: "flex items-center mb-4" }, [
+              _c("input", {
+                directives: [
+                  {
+                    name: "model",
+                    rawName: "v-model",
+                    value: _vm.form.is_published,
+                    expression: "form.is_published",
+                  },
+                ],
+                staticClass: "mr-2",
+                attrs: { type: "checkbox" },
+                domProps: {
+                  checked: Array.isArray(_vm.form.is_published)
+                    ? _vm._i(_vm.form.is_published, null) > -1
+                    : _vm.form.is_published,
+                },
+                on: {
+                  change: function ($event) {
+                    var $$a = _vm.form.is_published,
+                      $$el = $event.target,
+                      $$c = $$el.checked ? true : false
+                    if (Array.isArray($$a)) {
+                      var $$v = null,
+                        $$i = _vm._i($$a, $$v)
+                      if ($$el.checked) {
+                        $$i < 0 &&
+                          _vm.$set(_vm.form, "is_published", $$a.concat([$$v]))
+                      } else {
+                        $$i > -1 &&
+                          _vm.$set(
+                            _vm.form,
+                            "is_published",
+                            $$a.slice(0, $$i).concat($$a.slice($$i + 1))
+                          )
+                      }
+                    } else {
+                      _vm.$set(_vm.form, "is_published", $$c)
+                    }
+                  },
+                },
+              }),
+              _vm._v(" Hiển thị công khai\n    "),
+            ]),
+            _vm._v(" "),
+            _c("div", { staticClass: "text-right" }, [
+              _c(
+                "button",
+                {
+                  staticClass: "py-2 px-4 mr-2 rounded-md bg-gray-200",
+                  attrs: { type: "button" },
+                  on: {
+                    click: function ($event) {
+                      _vm.editing = null
+                    },
+                  },
+                },
+                [_vm._v("Quay lại")]
+              ),
+              _vm._v(" "),
+              _c(
+                "button",
+                {
+                  staticClass: "py-2 px-4 rounded-md text-white bg-indigo-600",
+                  attrs: { type: "submit", disabled: _vm.form.processing },
+                },
+                [_vm._v("Lưu")]
+              ),
+            ]),
+          ],
+          2
+        ),
+  ])
+}
+var staticRenderFns = [
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("tr", { staticClass: "text-left border-b" }, [
+      _c("th", { staticClass: "py-2" }, [_vm._v("Thứ tự")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Tiêu đề")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Đường dẫn")]),
+      _vm._v(" "),
+      _c("th", [_vm._v("Trạng thái")]),
+      _vm._v(" "),
+      _c("th"),
+    ])
+  },
+  function () {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("p", { staticClass: "text-sm mb-4" }, [
+      _vm._v("\n      Phần "),
+      _c("mark", [_vm._v("tô vàng")]),
+      _vm._v(
+        " là chỗ cần điền. Bôi đen, gõ nội dung thật rồi bỏ định dạng (Format > Clear formatting).\n    "
+      ),
+    ])
+  },
+]
 render._withStripped = true
 
 
@@ -123943,6 +124489,8 @@ var map = {
 	"./Mail/ModalSend.vue": "./resources/js/Pages/Mail/ModalSend.vue",
 	"./Page": "./resources/js/Pages/Page.vue",
 	"./Page.vue": "./resources/js/Pages/Page.vue",
+	"./Policy/Index": "./resources/js/Pages/Policy/Index.vue",
+	"./Policy/Index.vue": "./resources/js/Pages/Policy/Index.vue",
 	"./Project/BreadCrumb": "./resources/js/Pages/Project/BreadCrumb.vue",
 	"./Project/BreadCrumb.vue": "./resources/js/Pages/Project/BreadCrumb.vue",
 	"./Project/Index": "./resources/js/Pages/Project/Index.vue",

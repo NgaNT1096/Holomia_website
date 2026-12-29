@@ -59,6 +59,7 @@ Route::get('/dashboard', function () {
 
 Route::post('contact/store', [ContactController::class, 'store'])->name('contact.store');
 Route::get('contact/success', [ContactController::class, 'success']);
+Route::get('chinh-sach/{slug}', [\App\Http\Controllers\PolicyController::class, 'show'])->name('policy.show');
 Route::middleware(['auth', 'verified'])->group(
     function () {
         Route::post('editor/upload-image', [EditorController::class, 'uploadImage'])->name('editor.upload-image');
@@ -195,6 +196,8 @@ Route::middleware(['auth', 'verified'])->group(
             Route::put('sendMail/{id}', [MailController::class, 'sendMail'])->name('mail.sendMail');
         });
         Route::post('changeActiveSection', [SectionController::class, 'changeActive'])->name('section.changeActive');
+        Route::get('admin/policies', [\App\Http\Controllers\PolicyController::class, 'index'])->name('policy.index');
+        Route::post('admin/policies/{id}', [\App\Http\Controllers\PolicyController::class, 'update'])->name('policy.update');
         Route::post('editNameImage', [ImageController::class, 'editNameImage']);
         // Route::get('projects', [ProjectController::class, 'index'])->name('project.index');
 
