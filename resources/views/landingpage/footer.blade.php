@@ -30,13 +30,17 @@
                             }
                         @endphp
                         <ul>
+                            {{-- Link các trang chính sách: đang ẩn, bỏ comment khối dưới để hiển thị
                             @foreach ($legalPolicies as $item)
-                                {{-- <li><a href="/chinh-sach/{{ $item->slug }}">{{ $item->translated('title') }}</a></li> --}}
-                                @if ($loop->first)
-                                    <li><a href="/term_of_use.html">{{ app()->getLocale() === 'en' ? 'Terms of use' : 'Điều khoản sử dụng' }}</a></li>
-                                    <li><a href="/privacy.html">{{ app()->getLocale() === 'en' ? 'Privacy policy' : 'Chính sách bảo mật' }}</a></li>
-                                @endif
+                                <li><a href="/chinh-sach/{{ $item->slug }}">{{ $item->translated('title') }}</a></li>
                             @endforeach
+                            --}}
+                            <li>
+                                <a href="/privacy.html" target="_blank">{{__('privacy')}}</a>
+                            </li>
+                            <li>
+                                <a href="/term_of_use.html" target="_blank">{{__('term_of_use')}}</a>
+                            </li>
                         </ul>
                     </div>
                 </div>

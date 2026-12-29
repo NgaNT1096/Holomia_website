@@ -27647,6 +27647,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -27676,6 +27685,7 @@ __webpack_require__.r(__webpack_exports__);
         content_vn: null,
         image: null,
         outstanding: 0,
+        state: "public",
         tags: null,
         category_id: null
       })
@@ -27705,6 +27715,7 @@ __webpack_require__.r(__webpack_exports__);
         content_vn: null,
         image: null,
         outstanding: 0,
+        state: "public",
         tags: null,
         category_id: null
       });
@@ -28540,6 +28551,19 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -28559,10 +28583,35 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      term: null
+      term: null,
+      stateSavingId: null
     };
   },
   methods: {
+    onToggleState: function onToggleState(row, event) {
+      var _this = this;
+
+      var wantsPublic = event.target.checked;
+      var next = wantsPublic ? "public" : "private";
+      var current = row.state === "private" ? "private" : "public";
+
+      if (current === next) {
+        return;
+      }
+
+      this.stateSavingId = row.id;
+      this.$inertia.post(this.route("tintuc.state", row.id), {
+        state: next
+      }, {
+        preserveScroll: true,
+        onFinish: function onFinish() {
+          _this.stateSavingId = null;
+        },
+        onError: function onError() {
+          event.target.checked = !wantsPublic;
+        }
+      });
+    },
     onDelete: function onDelete(id) {
       if (!confirm("Are you sure want to remove?")) return;
       this.$inertia["delete"](this.route("tintuc.delete", id));
@@ -28772,6 +28821,33 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 
@@ -28794,6 +28870,14 @@ __webpack_require__.r(__webpack_exports__);
     return {
       tinymceScriptSrc: _config_tinymceDefaults__WEBPACK_IMPORTED_MODULE_0__.tinymceScriptSrc,
       editorInit: (0,_config_tinymceDefaults__WEBPACK_IMPORTED_MODULE_0__.createTinyInit)(),
+
+      /** URL hiển thị: ảnh gốc hoặc blob khi chọn file mới */
+      imagePreview: "",
+      imagePreviewIsNew: false,
+
+      /** true khi không có news.image nhưng lấy được thẻ img đầu tiên trong HTML nội dung */
+      imagePreviewFromContent: false,
+      imageObjectUrl: null,
       form: this.$inertia.form({
         id: null,
         title: null,
@@ -28804,45 +28888,163 @@ __webpack_require__.r(__webpack_exports__);
         content_vn: null,
         image: null,
         outstanding: 0,
+        state: "public",
         tags: this.getData(),
         category_id: null
       })
     };
   },
   mounted: function mounted() {
-    var _this = this;
-
     this.form.id = this["new"].id;
     this.form.title = this["new"].title;
     this.form.content = this["new"].content;
-    var result = this["new"].languages.find(function (element) {
-      return element.key == _this.form.title;
-    });
-    this.form.title_en = result == undefined ? null : result.en;
-    this.form.title_vn = result == undefined ? null : result.vn;
-    var result2 = this["new"].languages.find(function (element) {
-      return element.key == _this["new"].content;
-    });
-    this.form.content_en = result2 == undefined ? null : result2.en;
-    this.form.content_vn = result2 == undefined ? null : result2.vn;
+    var langs = Array.isArray(this["new"].languages) ? this["new"].languages : [];
+    var titleRow = this.findLanguageRow(langs, this["new"].title);
+    this.form.title_en = titleRow && titleRow.en != null ? titleRow.en : "";
+    this.form.title_vn = titleRow && titleRow.vn != null ? titleRow.vn : "";
+    var contentRow = this.findLanguageRow(langs, this["new"].content);
+    this.form.content_en = contentRow && contentRow.en != null ? contentRow.en : "";
+    this.form.content_vn = contentRow && contentRow.vn != null ? contentRow.vn : "";
     this.form.outstanding = this["new"].outstanding;
     this.form.category_id = this["new"].category_id;
+    this.form.state = this["new"].state === "private" ? "private" : "public";
+    this.applyExistingImagePreview();
+  },
+  beforeDestroy: function beforeDestroy() {
+    this.revokeImageObjectUrl();
   },
   computed: {},
   methods: {
-    getData: function getData() {
-      var array = [];
-
-      if (this["new"].tags.length > 0) {
-        this["new"].tags.map(function (value, key) {
-          array.push(parseInt(value.id));
-        });
+    findLanguageRow: function findLanguageRow(languages, key) {
+      if (key == null || key === "") {
+        return null;
       }
 
+      var k = String(key);
+      var row = languages.find(function (l) {
+        return String(l.key) === k;
+      });
+
+      if (row) {
+        return row;
+      }
+
+      return languages.find(function (l) {
+        return l.key == key;
+      });
+    },
+    publicAssetUrl: function publicAssetUrl(path) {
+      if (!path || typeof path !== "string") {
+        return "";
+      }
+
+      var p = path.trim().replace(/\\/g, "/");
+
+      if (!p) {
+        return "";
+      }
+
+      if (/^https?:\/\//i.test(p)) {
+        return p;
+      }
+
+      return "/".concat(p.replace(/^\/+/, ""));
+    },
+    firstSrcFromHtml: function firstSrcFromHtml(html) {
+      if (!html || typeof html !== "string") {
+        return "";
+      }
+
+      var m = html.match(/<img[^>]+src\s*=\s*["']([^"']+)["']/i);
+      return m && m[1] ? m[1].trim() : "";
+    },
+
+    /** Chuẩn hóa src trong HTML editor (tương đối / tuyệt đối) thành URL tải được trên trình duyệt */
+    normalizeSrcForPreview: function normalizeSrcForPreview(src) {
+      if (!src || typeof src !== "string") {
+        return "";
+      }
+
+      var u = src.trim();
+
+      if (/^https?:\/\//i.test(u)) {
+        return u;
+      }
+
+      if (u.startsWith("//")) {
+        return "".concat(window.location.protocol).concat(u);
+      }
+
+      u = u.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
+
+      if (u.startsWith("/")) {
+        return "".concat(window.location.origin).concat(u);
+      }
+
+      return "".concat(window.location.origin, "/").concat(u.replace(/^\/+/, ""));
+    },
+    onPreviewImageError: function onPreviewImageError() {
+      this.imagePreview = "";
+      this.imagePreviewFromContent = false;
+    },
+    revokeImageObjectUrl: function revokeImageObjectUrl() {
+      if (this.imageObjectUrl) {
+        URL.revokeObjectURL(this.imageObjectUrl);
+        this.imageObjectUrl = null;
+      }
+    },
+    applyExistingImagePreview: function applyExistingImagePreview() {
+      this.revokeImageObjectUrl();
+      this.imagePreviewIsNew = false;
+      this.imagePreviewFromContent = false;
+      var url = "";
+
+      if (this["new"].image_url) {
+        url = this["new"].image_url;
+      } else if (this["new"].image) {
+        url = this.publicAssetUrl(this["new"].image);
+      } else {
+        var fromEn = this.firstSrcFromHtml(this.form.content_en);
+        var fromVn = this.firstSrcFromHtml(this.form.content_vn);
+        var raw = fromEn || fromVn;
+
+        if (raw) {
+          url = this.normalizeSrcForPreview(raw);
+          this.imagePreviewFromContent = true;
+        }
+      }
+
+      this.imagePreview = url || "";
+    },
+    onImageChange: function onImageChange(e) {
+      var file = e.target.files && e.target.files[0];
+      this.form.image = file || null;
+      this.revokeImageObjectUrl();
+
+      if (file) {
+        this.imageObjectUrl = URL.createObjectURL(file);
+        this.imagePreview = this.imageObjectUrl;
+        this.imagePreviewIsNew = true;
+        this.imagePreviewFromContent = false;
+      } else {
+        this.applyExistingImagePreview();
+      }
+    },
+    getData: function getData() {
+      var array = [];
+      var tags = this["new"].tags;
+
+      if (!tags || !tags.length) {
+        return array;
+      }
+
+      tags.forEach(function (value) {
+        array.push(parseInt(value.id, 10));
+      });
       return array;
     },
     save: function save() {
-      var _this2 = this;
+      var _this = this;
 
       this.form.post(this.route("tintuc.update", this["new"].id), {
         preserveState: true,
@@ -28850,28 +29052,26 @@ __webpack_require__.r(__webpack_exports__);
           if (Object.keys(errors).length > 0) {}
         },
         onSuccess: function onSuccess(page) {
-          _this2.reset();
+          _this.reset();
         }
       });
     },
     reset: function reset() {
-      var _this3 = this;
-
       this.form.title = this["new"].title;
       this.form.content = this["new"].content;
-      var result = this["new"].languages.find(function (element) {
-        return element.key == _this3.form.title;
-      });
-      this.form.title_en = result == undefined ? null : result.en;
-      this.form.title_vn = result == undefined ? null : result.en;
-      var result2 = this["new"].languages.find(function (element) {
-        return element.key == _this3["new"].content;
-      });
-      this.form.content_en = result2 == undefined ? null : result2.en;
-      this.form.content_vn = result2 == undefined ? null : result2.en;
+      var langs = Array.isArray(this["new"].languages) ? this["new"].languages : [];
+      var titleRow = this.findLanguageRow(langs, this["new"].title);
+      this.form.title_en = titleRow && titleRow.en != null ? titleRow.en : "";
+      this.form.title_vn = titleRow && titleRow.vn != null ? titleRow.vn : "";
+      var contentRow = this.findLanguageRow(langs, this["new"].content);
+      this.form.content_en = contentRow && contentRow.en != null ? contentRow.en : "";
+      this.form.content_vn = contentRow && contentRow.vn != null ? contentRow.vn : "";
       this.form.outstanding = this["new"].outstanding;
       this.form.category_id = this["new"].category_id;
-      var object = Object.assign({}, this["new"].tags);
+      this.form.state = this["new"].state === "private" ? "private" : "public";
+      this.form.image = null;
+      this.form.tags = this.getData();
+      this.applyExistingImagePreview();
     }
   }
 });
@@ -87813,6 +88013,65 @@ var render = function () {
                         _vm._v(_vm._s(_vm.errors.outstanding)),
                       ])
                     : _vm._e(),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass:
+                        "block text-sm font-medium text-gray-700 mt-3",
+                    },
+                    [_vm._v("Hiển thị trên site")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "select",
+                    {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.form.state,
+                          expression: "form.state",
+                        },
+                      ],
+                      staticClass:
+                        "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md",
+                      on: {
+                        change: function ($event) {
+                          var $$selectedVal = Array.prototype.filter
+                            .call($event.target.options, function (o) {
+                              return o.selected
+                            })
+                            .map(function (o) {
+                              var val = "_value" in o ? o._value : o.value
+                              return val
+                            })
+                          _vm.$set(
+                            _vm.form,
+                            "state",
+                            $event.target.multiple
+                              ? $$selectedVal
+                              : $$selectedVal[0]
+                          )
+                        },
+                      },
+                    },
+                    [
+                      _c("option", { attrs: { value: "public" } }, [
+                        _vm._v("Công khai (public)"),
+                      ]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "private" } }, [
+                        _vm._v("Riêng tư (private)"),
+                      ]),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _vm.errors.state
+                    ? _c("div", { staticClass: "text-red-500" }, [
+                        _vm._v(_vm._s(_vm.errors.state)),
+                      ])
+                    : _vm._e(),
                 ]),
                 _vm._v(" "),
                 _c("div", { staticClass: "col-span-6 sm:col-span-2" }, [
@@ -89138,6 +89397,12 @@ var render = function () {
                     _c(
                       "th",
                       { staticClass: "px-6 py-3", attrs: { scope: "col" } },
+                      [_vm._v("Hiển thị")]
+                    ),
+                    _vm._v(" "),
+                    _c(
+                      "th",
+                      { staticClass: "px-6 py-3", attrs: { scope: "col" } },
                       [_vm._v("Tags")]
                     ),
                     _vm._v(" "),
@@ -89173,7 +89438,7 @@ var render = function () {
                 return _c(
                   "tr",
                   {
-                    key: index,
+                    key: element.id,
                     staticClass:
                       "bg-white border-b dark:bg-gray-800 dark:border-gray-700",
                   },
@@ -89217,6 +89482,41 @@ var render = function () {
                       ],
                       1
                     ),
+                    _vm._v(" "),
+                    _c("td", { staticClass: "px-6 py-4" }, [
+                      _c(
+                        "label",
+                        {
+                          staticClass:
+                            "inline-flex items-center cursor-pointer select-none",
+                        },
+                        [
+                          _c("input", {
+                            staticClass:
+                              "rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 disabled:opacity-50",
+                            attrs: {
+                              type: "checkbox",
+                              disabled: _vm.stateSavingId === element.id,
+                            },
+                            domProps: { checked: element.state !== "private" },
+                            on: {
+                              change: function ($event) {
+                                return _vm.onToggleState(element, $event)
+                              },
+                            },
+                          }),
+                          _vm._v(" "),
+                          _c(
+                            "span",
+                            {
+                              staticClass:
+                                "ml-2 text-xs text-gray-700 whitespace-nowrap",
+                            },
+                            [_vm._v("Công khai")]
+                          ),
+                        ]
+                      ),
+                    ]),
                     _vm._v(" "),
                     _c(
                       "td",
@@ -89495,7 +89795,7 @@ var render = function () {
                     "label",
                     {
                       staticClass: "block text-sm font-medium text-gray-700",
-                      attrs: { for: "country" },
+                      attrs: { for: "news-update-image" },
                     },
                     [_vm._v("Image")]
                   ),
@@ -89504,19 +89804,61 @@ var render = function () {
                     staticClass:
                       "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md",
                     attrs: {
+                      id: "news-update-image",
                       type: "file",
-                      name: "email_address",
-                      id: "email_address",
-                      placeholder: "Title VietNamese",
-                      autocomplete: "Image",
-                      accept: ".png, .jpeg, .jpg",
+                      name: "image",
+                      accept: ".png,.jpeg,.jpg",
+                      autocomplete: "off",
                     },
-                    on: {
-                      input: function ($event) {
-                        _vm.form.image = $event.target.files[0]
-                      },
-                    },
+                    on: { change: _vm.onImageChange },
                   }),
+                  _vm._v(" "),
+                  _c(
+                    "div",
+                    { staticClass: "mt-3" },
+                    [
+                      _vm.imagePreview
+                        ? [
+                            _c(
+                              "p",
+                              { staticClass: "text-xs text-gray-500 mb-1" },
+                              [
+                                _vm._v(
+                                  "\n                    " +
+                                    _vm._s(
+                                      _vm.imagePreviewIsNew
+                                        ? "Ảnh mới (chưa lưu)"
+                                        : _vm.imagePreviewFromContent
+                                        ? "Ảnh lấy từ nội dung (chưa có ảnh đại diện)"
+                                        : "Ảnh đại diện hiện tại"
+                                    ) +
+                                    "\n                  "
+                                ),
+                              ]
+                            ),
+                            _vm._v(" "),
+                            _c("img", {
+                              staticClass:
+                                "max-h-48 max-w-full rounded border border-gray-200 object-contain bg-gray-50",
+                              attrs: { src: _vm.imagePreview, alt: "Preview" },
+                              on: { error: _vm.onPreviewImageError },
+                            }),
+                          ]
+                        : _c(
+                            "div",
+                            {
+                              staticClass:
+                                "rounded border border-dashed border-gray-300 bg-gray-50 px-3 py-6 text-center text-xs text-gray-500",
+                            },
+                            [
+                              _vm._v(
+                                "\n                  Chưa có ảnh để xem trước. Thêm ảnh ở cột Image bên trên, hoặc ảnh chỉ nằm trong nội dung bài (editor) thì không hiện ở đây.\n                "
+                              ),
+                            ]
+                          ),
+                    ],
+                    2
+                  ),
                   _vm._v(" "),
                   _vm.errors.image
                     ? _c("div", { staticClass: "text-red-500" }, [
@@ -89532,7 +89874,7 @@ var render = function () {
                     "label",
                     {
                       staticClass: "block text-sm font-medium text-gray-700",
-                      attrs: { for: "email_address" },
+                      attrs: { for: "news-title-en" },
                     },
                     [
                       _vm._v(
@@ -89553,10 +89895,10 @@ var render = function () {
                     staticClass:
                       "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md",
                     attrs: {
+                      id: "news-title-en",
                       type: "text",
-                      name: "email_address",
-                      id: "email_address",
-                      autocomplete: "email",
+                      name: "title_en",
+                      autocomplete: "off",
                       placeholder: "Title English",
                     },
                     domProps: { value: _vm.form.title_en },
@@ -89582,7 +89924,7 @@ var render = function () {
                     "label",
                     {
                       staticClass: "block text-sm font-medium text-gray-700",
-                      attrs: { for: "country" },
+                      attrs: { for: "news-title-vn" },
                     },
                     [_vm._v("Tiêu Đề Tiếng Việt")]
                   ),
@@ -89599,11 +89941,11 @@ var render = function () {
                     staticClass:
                       "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md",
                     attrs: {
+                      id: "news-title-vn",
                       type: "text",
-                      name: "email_address",
-                      id: "email_address",
+                      name: "title_vn",
+                      autocomplete: "off",
                       placeholder: "Title VietNamese",
-                      autocomplete: "email",
                     },
                     domProps: { value: _vm.form.title_vn },
                     on: {
@@ -89692,6 +90034,65 @@ var render = function () {
                   _vm.errors.outstanding
                     ? _c("div", { staticClass: "text-red-500" }, [
                         _vm._v(_vm._s(_vm.errors.outstanding)),
+                      ])
+                    : _vm._e(),
+                  _vm._v(" "),
+                  _c(
+                    "label",
+                    {
+                      staticClass:
+                        "block text-sm font-medium text-gray-700 mt-3",
+                    },
+                    [_vm._v("Hiển thị trên site")]
+                  ),
+                  _vm._v(" "),
+                  _c(
+                    "select",
+                    {
+                      directives: [
+                        {
+                          name: "model",
+                          rawName: "v-model",
+                          value: _vm.form.state,
+                          expression: "form.state",
+                        },
+                      ],
+                      staticClass:
+                        "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md",
+                      on: {
+                        change: function ($event) {
+                          var $$selectedVal = Array.prototype.filter
+                            .call($event.target.options, function (o) {
+                              return o.selected
+                            })
+                            .map(function (o) {
+                              var val = "_value" in o ? o._value : o.value
+                              return val
+                            })
+                          _vm.$set(
+                            _vm.form,
+                            "state",
+                            $event.target.multiple
+                              ? $$selectedVal
+                              : $$selectedVal[0]
+                          )
+                        },
+                      },
+                    },
+                    [
+                      _c("option", { attrs: { value: "public" } }, [
+                        _vm._v("Công khai (public)"),
+                      ]),
+                      _vm._v(" "),
+                      _c("option", { attrs: { value: "private" } }, [
+                        _vm._v("Riêng tư (private)"),
+                      ]),
+                    ]
+                  ),
+                  _vm._v(" "),
+                  _vm.errors.state
+                    ? _c("div", { staticClass: "text-red-500" }, [
+                        _vm._v(_vm._s(_vm.errors.state)),
                       ])
                     : _vm._e(),
                 ]),
